@@ -1,0 +1,680 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم الأدمن — بوابة مسار</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97708',
+        'mint-tint': '#D9E2FF',
+        'amber-glow': '#FFEDE3',
+        'success': '#1D4ED8',
+        'on-success': '#FFFFFF',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'light-primary': '#00163C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#162B54',
+        'light-on-primary-container': '#D9E2FF',
+        'light-secondary': '#914D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932D',
+        'light-on-secondary-container': '#2F1500',
+        'light-tertiary': '#281200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#462300',
+        'light-on-tertiary-container': '#FFDCC2',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FC',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FC',
+        'light-surface-dim': '#D8DADD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F7',
+        'light-surface-container': '#ECEEF1',
+        'light-surface-container-high': '#E6E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E2EC',
+        'light-on-surface-variant': '#44464F',
+        'light-outline': '#75777F',
+        'light-outline-variant': '#C5C6D0',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F4',
+        'light-inverse-primary': '#B3C6F8',
+        'dark-primary': '#B3C6F8',
+        'dark-on-primary': '#1B2F58',
+        'dark-primary-container': '#162B54',
+        'dark-on-primary-container': '#D9E2FF',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97708',
+        'dark-on-secondary-container': '#2F1500',
+        'dark-tertiary': '#F7BA89',
+        'dark-on-tertiary': '#4B2702',
+        'dark-tertiary-container': '#462300',
+        'dark-on-tertiary-container': '#FFDCC2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101416',
+        'dark-surface-dim': '#101416',
+        'dark-surface-bright': '#363A3C',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2D',
+        'dark-surface-container-highest': '#323538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#44464F',
+        'dark-on-surface-variant': '#C5C6D0',
+        'dark-outline': '#8F9099',
+        'dark-outline-variant': '#44464F',
+        'dark-inverse-surface': '#E0E3E6',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#4B5E8A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cairo"', 'sans-serif'],
+        'headline': ['"Cairo"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'code-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    html, body { max-width: 100%; overflow-x: clip; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] grid grid-cols-[272px_1fr] w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Admin Sidebar -->
+    <aside class="min-h-[1024px] bg-light-primary text-light-on-primary flex flex-col justify-between p-gutter-lg border-l border-light-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand -->
+        <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-light-primary-container">
+          <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">بوابة مسار</span>
+            <span class="font-label text-label-sm text-mint-tint" data-design-text-token="label-sm">لوحة تحكم الإدارة</span>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="أقسام لوحة التحكم" class="flex flex-col gap-gutter-xs">
+          <button type="button" data-tab-btn="overview" class="admin-nav-btn w-full flex items-center justify-between px-gutter-md py-3 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">نظرة عامة</span>
+            </span>
+          </button>
+
+          <button type="button" data-tab-btn="courses" class="admin-nav-btn w-full flex items-center justify-between px-gutter-md py-3 rounded-md text-mint-tint hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-lg">إدارة الكورسات</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-light-primary-container text-mint-tint font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+
+          <button type="button" data-tab-btn="keys" class="admin-nav-btn w-full flex items-center justify-between px-gutter-md py-3 rounded-md text-mint-tint hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">vpn_key</span>
+              <span data-design-text-token="label-lg">مفاتيح التفعيل</span>
+            </span>
+          </button>
+
+          <button type="button" data-tab-btn="students" class="admin-nav-btn w-full flex items-center justify-between px-gutter-md py-3 rounded-md text-mint-tint hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+              <span data-design-text-token="label-lg">الطلاب والحسابات</span>
+            </span>
+          </button>
+
+          <button type="button" data-tab-btn="support" class="admin-nav-btn w-full flex items-center justify-between px-gutter-md py-3 rounded-md text-mint-tint hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+              <span data-design-text-token="label-lg">تذاكر الدعم الفني</span>
+            </span>
+            <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums">
+              <span id="open-tickets-badge" data-design-text-token="label-sm">4</span>
+            </span>
+          </button>
+
+          <button type="button" data-tab-btn="settings" class="admin-nav-btn w-full flex items-center justify-between px-gutter-md py-3 rounded-md text-mint-tint hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg">إعدادات الموقع</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Admin Profile & Exit -->
+      <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-primary-container">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-full bg-light-primary-container text-mint-tint flex items-center justify-center font-headline text-title-md shrink-0">
+            <span data-design-text-token="title-md">ك</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-light-on-primary" data-design-text-token="label-lg">م. كريم طارق</span>
+            <span class="font-body text-label-sm text-mint-tint" data-design-text-token="label-sm">مدير النظام العام</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../masar-home-desktop/MasarHomeDesktop.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-2 rounded-md bg-light-primary-container text-mint-tint font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">public</span>
+            <span data-design-text-token="label-sm">الموقع</span>
+          </a>
+          <a href="../auth-desktop/AuthDesktop.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-2 rounded-md border border-light-primary-container text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-sm">خروج</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="page-title" class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">نظرة عامة على المنصة</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">إدارة الكورسات، مفاتيح التفعيل، الطلاب، وتذاكر الدعم الفني</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-mint-tint text-light-primary">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">الخط الساخن 19842 نشط</span>
+          </div>
+          <button type="button" id="quick-key-jump" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">إصدار مفتاح جديد</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Views -->
+      <main class="p-gutter-xl flex flex-col gap-gutter-xl flex-1">
+
+        <!-- TAB 1: OVERVIEW -->
+        <section id="tab-overview" class="tab-panel flex flex-col gap-gutter-xl">
+          <!-- KPI Row -->
+          <div class="grid grid-cols-4 gap-gutter-lg items-stretch">
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">إجمالي الطلاب</span>
+                <span class="w-9 h-9 rounded-md bg-mint-tint text-light-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+                </span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-headline text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">3,482</span>
+                <span class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">+14% هذا الشهر</span>
+              </div>
+            </article>
+
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">المفاتيح المفعلة</span>
+                <span class="w-9 h-9 rounded-md bg-amber-glow text-light-secondary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">vpn_key</span>
+                </span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-headline text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">1,940</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">186 متاح</span>
+              </div>
+            </article>
+
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">إيرادات الشهر</span>
+                <span class="w-9 h-9 rounded-md bg-mint-tint text-light-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+                </span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-headline text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">148,500</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EGP</span>
+              </div>
+            </article>
+
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">تذاكر الدعم المفتوحة</span>
+                <span class="w-9 h-9 rounded-md bg-amber-glow text-light-secondary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+                </span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-headline text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">4</span>
+                <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">متوسط الرد 3 د</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Split Overview Grid -->
+          <div class="grid grid-cols-[1.5fr_1fr] gap-gutter-lg items-start">
+            <!-- Recent Activations Table -->
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <h2 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">أحدث عمليات التفعيل والاشتراك</h2>
+                <button type="button" data-jump-tab="keys" class="font-label text-label-lg text-light-secondary hover:underline">
+                  <span data-design-text-token="label-lg">عرض كل المفاتيح</span>
+                </button>
+              </header>
+              <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                  <thead>
+                    <tr class="border-b border-light-outline-variant text-light-on-surface-variant">
+                      <th class="py-3 px-2 font-label text-label-sm" data-design-text-token="label-sm">الطالب</th>
+                      <th class="py-3 px-2 font-label text-label-sm" data-design-text-token="label-sm">الكورس</th>
+                      <th class="py-3 px-2 font-label text-label-sm" data-design-text-token="label-sm">المفتاح</th>
+                      <th class="py-3 px-2 font-label text-label-sm" data-design-text-token="label-sm">الحالة</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr>
+                      <td class="py-3 px-2 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">أحمد سامي</td>
+                      <td class="py-3 px-2 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">تأهيل Call Center</td>
+                      <td class="py-3 px-2 font-code text-code-md text-light-primary tabular-nums" dir="ltr">MS-2026-CALL</td>
+                      <td class="py-3 px-2"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-mint-tint text-light-primary font-label text-label-sm" data-design-text-token="label-sm">مفعّل</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-2 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">سارة محمود</td>
+                      <td class="py-3 px-2 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">American Accent</td>
+                      <td class="py-3 px-2 font-code text-code-md text-light-primary tabular-nums" dir="ltr">MS-B2-9482-AC</td>
+                      <td class="py-3 px-2"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-mint-tint text-light-primary font-label text-label-sm" data-design-text-token="label-sm">مفعّل</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-2 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">عمر خالد</td>
+                      <td class="py-3 px-2 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">تأسيس الإنجليزي</td>
+                      <td class="py-3 px-2 font-code text-code-md text-light-primary tabular-nums" dir="ltr">MS-A1-3109-EN</td>
+                      <td class="py-3 px-2"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-amber-glow text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">جهازان متصلان</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-2 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">منة الله طارق</td>
+                      <td class="py-3 px-2 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">تأهيل Call Center</td>
+                      <td class="py-3 px-2 font-code text-code-md text-light-primary tabular-nums" dir="ltr">MS-C1-7721-CC</td>
+                      <td class="py-3 px-2"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-mint-tint text-light-primary font-label text-label-sm" data-design-text-token="label-sm">مفعّل</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- Quick Support & System Health -->
+            <article class="rounded-xl bg-light-primary-container text-light-on-primary p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <h2 class="font-headline text-title-lg text-light-on-primary" data-design-text-token="title-lg">تذاكر تحتاج متابعة</h2>
+                <button type="button" data-jump-tab="support" class="font-label text-label-sm text-light-secondary-container hover:underline">
+                  <span data-design-text-token="label-sm">فتح الدعم الفني</span>
+                </button>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="rounded-lg bg-light-primary p-gutter-md flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg text-light-on-primary" data-design-text-token="label-lg">طلب تصفير جهاز (Device Reset)</span>
+                    <span class="font-body text-label-sm text-mint-tint" data-design-text-token="label-sm">أحمد سامي • منذ 12 دقيقة</span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">عاجل</span>
+                </div>
+                <div class="rounded-lg bg-light-primary p-gutter-md flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg text-light-on-primary" data-design-text-token="label-lg">تفعيل كود فودافون كاش</span>
+                    <span class="font-body text-label-sm text-mint-tint" data-design-text-token="label-sm">يوسف عادل • منذ 28 دقيقة</span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-mint-tint text-light-primary font-label text-label-sm" data-design-text-token="label-sm">مفتوح</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- TAB 2: COURSES MANAGEMENT -->
+        <section id="tab-courses" class="tab-panel flex flex-col gap-gutter-xl" hidden>
+          <div class="flex items-center justify-between gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">الكورسات والمسارات التدريبية (3)</h2>
+            <button type="button" id="toggle-add-course" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">إضافة كورس جديد</span>
+            </button>
+          </div>
+
+          <!-- Inline Add Course Drawer -->
+          <form id="add-course-form" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg grid grid-cols-4 gap-gutter-md items-end" hidden>
+            <label class="flex flex-col gap-gutter-xs col-span-2">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">اسم الكورس</span>
+              <input id="new-course-title" type="text" placeholder="مثال: تدريب خدمة العملاء المتقدم" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">السعر (EGP)</span>
+              <input id="new-course-price" type="number" placeholder="900" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-code text-code-md text-light-on-surface" dir="ltr">
+            </label>
+            <button type="submit" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg">
+              <span data-design-text-token="label-lg">حفظ الكورس</span>
+            </button>
+          </form>
+
+          <div id="courses-admin-grid" class="grid grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpJ1QNF7fp5LQG-8kYBXev3igoTrT53XgsAdUApOxTny0mdBidK-DTKX48DwS3CI1UFuN8QHGv-ON8iMaalosG2UdEZkfiUnKQr_srDeyHgIdXNZQE-MPoyq_INnoH5NUw2Qg7qgIQ5YD54ltc216EsvjBNgSXq9dzquep37lQfMX3skKl7gjFkD3KsTCdYU17f7N2LU9xosH0URDgjLJRgfMsf_ytwwJouNcTPPuOmBYUAAbaQ-mKoiEF" alt="تأهيل مقابلات وحسابات Call Center" class="w-full h-40 object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="px-2.5 py-0.5 rounded-full bg-mint-tint text-light-primary font-label text-label-sm" data-design-text-token="label-sm">منشور</span>
+                    <span class="font-code text-code-md text-light-primary tabular-nums" dir="ltr">950 EGP</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">تأهيل مقابلات وحسابات Call Center</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">32 درس • 1,420 طالب مشترك</p>
+                </div>
+                <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <button type="button" class="toggle-course-status px-gutter-md py-2 rounded-md border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+                    <span data-design-text-token="label-sm">إيقاف النشر</span>
+                  </button>
+                  <a href="../course-details-desktop/CourseDetailsDesktop.html" class="font-label text-label-sm text-light-primary hover:underline">
+                    <span data-design-text-token="label-sm">معاينة الصفحة</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6jWGdfWrjx5PWm0T1Hfc8qkjmQ1nqbelGwjCNEufHjdmXguZ9ArM-sMthCRDzHTgxaMYvHMAGQdJYP6GAeooNbl7eeo8b4DP-ytWM3MFEDL6F3DYpznhlnQcc1LjWh-MLPXCBOH4l92a6cwx3LPDKupqRtTngQ5MnfefOeuBLCQqZzaYts6k5yFEdUx1n4hEbBrz8ugKVGpUqZ7XIeQISqv-mYhmviBiKRKvxdlWQR_Fa-Yn3X_U" alt="كورس American Accent &amp; Fluency" class="w-full h-40 object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="px-2.5 py-0.5 rounded-full bg-mint-tint text-light-primary font-label text-label-sm" data-design-text-token="label-sm">منشور</span>
+                    <span class="font-code text-code-md text-light-primary tabular-nums" dir="ltr">850 EGP</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">كورس American Accent &amp; Fluency</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">24 درس • 1,110 طالب مشترك</p>
+                </div>
+                <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <button type="button" class="toggle-course-status px-gutter-md py-2 rounded-md border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+                    <span data-design-text-token="label-sm">إيقاف النشر</span>
+                  </button>
+                  <a href="../course-details-desktop/CourseDetailsDesktop.html" class="font-label text-label-sm text-light-primary hover:underline">
+                    <span data-design-text-token="label-sm">معاينة الصفحة</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAexw2f638iDdaTqmKfCq8nUZb2QsocVwfbMWtWioK1tdP9pTonge67g5SE2MIAMKi1hbO4Z3XyniRebKvGQ7evP_mCgBdrX_ujZA7o0AE7AG598OK5mi4-G95PblGxKVfO0VQ0Eb6LI5rWXm3CJC0w4kGMSpdKe7HcBTjmQu0pRVbBtGxDLsvqmNb3BYwxOMSO45urPSyE7RAbXl5-X9OzHwbIuiEyROeH5SdYMSoS-izd9Y_IFYTc2A" alt="تأسيس الإنجليزي للمحادثة والعمل" class="w-full h-40 object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="px-2.5 py-0.5 rounded-full bg-mint-tint text-light-primary font-label text-label-sm" data-design-text-token="label-sm">منشور</span>
+                    <span class="font-code text-code-md text-light-primary tabular-nums" dir="ltr">750 EGP</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">تأسيس الإنجليزي للمحادثة والعمل</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">40 درس • 952 طالب مشترك</p>
+                </div>
+                <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <button type="button" class="toggle-course-status px-gutter-md py-2 rounded-md border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+                    <span data-design-text-token="label-sm">إيقاف النشر</span>
+                  </button>
+                  <a href="../course-details-desktop/CourseDetailsDesktop.html" class="font-label text-label-sm text-light-primary hover:underline">
+                    <span data-design-text-token="label-sm">معاينة الصفحة</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- TAB 3: ACTIVATION KEYS -->
+        <section id="tab-keys" class="tab-panel flex flex-col gap-gutter-xl" hidden>
+          <!-- Generator Bar -->
+          <article class="rounded-xl bg-light-primary text-light-on-primary p-gutter-lg grid grid-cols-[1.2fr_1fr_auto] gap-gutter-lg items-end">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-mint-tint" data-design-text-token="label-lg">اختر الكورس لإصدار مفاتيح</span>
+              <select id="key-course-select" class="w-full rounded-md border border-light-primary-container bg-light-primary-container px-gutter-md py-3 font-body text-body-md text-light-on-primary">
+                <option value="CALL">تأهيل مقابلات وحسابات Call Center</option>
+                <option value="AC">كورس American Accent &amp; Fluency</option>
+                <option value="EN">تأسيس الإنجليزي للمحادثة والعمل</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-mint-tint" data-design-text-token="label-lg">حد الأجهزة لكل مفتاح</span>
+              <select class="w-full rounded-md border border-light-primary-container bg-light-primary-container px-gutter-md py-3 font-body text-body-md text-light-on-primary">
+                <option>جهازان كحد أقصى (الافتراضي)</option>
+                <option>جهاز واحد فقط</option>
+              </select>
+            </label>
+            <button type="button" id="generate-key-btn" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg hover:opacity-90">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">vpn_key</span>
+              <span data-design-text-token="label-lg">توليد مفتاح فوري</span>
+            </button>
+          </article>
+
+          <!-- Keys Table -->
+          <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">سجل مفاتيح التفعيل</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant text-light-on-surface-variant">
+                    <th class="py-3 px-2 font-label text-label-sm" data-design-text-token="label-sm">كود المفتاح</th>
+                    <th class="py-3 px-2 font-label text-label-sm" data-design-text-token="label-sm">الكورس المرتبط</th>
+                    <th class="py-3 px-2 font-label text-label-sm" data-design-text-token="label-sm">المستخدم</th>
+                    <th class="py-3 px-2 font-label text-label-sm" data-design-text-token="label-sm">الحالة</th>
+                    <th class="py-3 px-2 font-label text-label-sm" data-design-text-token="label-sm">إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="keys-table-body" class="divide-y divide-light-outline-variant">
+                  <tr>
+                    <td class="py-3 px-2 font-code text-code-md text-light-primary tabular-nums" dir="ltr">MS-2026-CALL</td>
+                    <td class="py-3 px-2 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">تأهيل Call Center</td>
+                    <td class="py-3 px-2 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">أحمد سامي</td>
+                    <td class="py-3 px-2"><span class="key-status-pill inline-flex px-2.5 py-0.5 rounded-full bg-mint-tint text-light-primary font-label text-label-sm" data-design-text-token="label-sm">مفعّل</span></td>
+                    <td class="py-3 px-2">
+                      <button type="button" class="toggle-key-btn font-label text-label-sm text-light-error hover:underline" data-design-text-token="label-sm">إيقاف المفتاح</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-2 font-code text-code-md text-light-primary tabular-nums" dir="ltr">MS-B2-9482-CALL</td>
+                    <td class="py-3 px-2 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">American Accent</td>
+                    <td class="py-3 px-2 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">متاح للبيع</td>
+                    <td class="py-3 px-2"><span class="key-status-pill inline-flex px-2.5 py-0.5 rounded-full bg-amber-glow text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">جاهز للتفعيل</span></td>
+                    <td class="py-3 px-2">
+                      <button type="button" class="toggle-key-btn font-label text-label-sm text-light-error hover:underline" data-design-text-token="label-sm">إيقاف المفتاح</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- TAB 4: STUDENTS -->
+        <section id="tab-students" class="tab-panel flex flex-col gap-gutter-xl" hidden>
+          <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h2 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">إدارة حسابات الطلاب والأجهزة</h2>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">3,482 طالب مسجل</span>
+            </header>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant text-light-on-surface-variant">
+                    <th class="py-3 px-2 font-label text-label-sm" data-design-text-token="label-sm">الاسم والبريد</th>
+                    <th class="py-3 px-2 font-label text-label-sm" data-design-text-token="label-sm">الكورسات النشطة</th>
+                    <th class="py-3 px-2 font-label text-label-sm" data-design-text-token="label-sm">الأجهزة المرتبطة</th>
+                    <th class="py-3 px-2 font-label text-label-sm" data-design-text-token="label-sm">إجراء</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr>
+                    <td class="py-3 px-2">
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">أحمد سامي</span>
+                        <span class="font-body text-label-sm text-light-on-surface-variant" dir="ltr">ahmed.sami@masar.edu</span>
+                      </div>
+                    </td>
+                    <td class="py-3 px-2 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">تأهيل Call Center</td>
+                    <td class="py-3 px-2"><span class="device-count font-code text-code-md text-light-primary tabular-nums">2/2</span></td>
+                    <td class="py-3 px-2">
+                      <button type="button" class="reset-device-btn px-gutter-md py-1.5 rounded-md border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-surface-container-low">
+                        <span data-design-text-token="label-sm">تصفير الأجهزة</span>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-2">
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">سارة محمود</span>
+                        <span class="font-body text-label-sm text-light-on-surface-variant" dir="ltr">sara.mahmoud@masar.edu</span>
+                      </div>
+                    </td>
+                    <td class="py-3 px-2 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">American Accent</td>
+                    <td class="py-3 px-2"><span class="device-count font-code text-code-md text-light-primary tabular-nums">1/2</span></td>
+                    <td class="py-3 px-2">
+                      <button type="button" class="reset-device-btn px-gutter-md py-1.5 rounded-md border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-surface-container-low">
+                        <span data-design-text-token="label-sm">تصفير الأجهزة</span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- TAB 5: SUPPORT TICKETS -->
+        <section id="tab-support" class="tab-panel flex flex-col gap-gutter-xl" hidden>
+          <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">تذاكر الدعم الفني الواردة</h2>
+            <div class="flex flex-col gap-gutter-md">
+              <div class="rounded-lg border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-glow text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">تفعيل مفتاح</span>
+                    <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">يوسف عادل — كود فودافون كاش</span>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">تم تحويل مبلغ 950 ج.م وأحتاج مفتاح تفعيل كورس Call Center.</p>
+                </div>
+                <button type="button" class="resolve-ticket-btn px-gutter-md py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">
+                  <span data-design-text-token="label-sm">إغلاق وحل التذكرة</span>
+                </button>
+              </div>
+              <div class="rounded-lg border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="px-2.5 py-0.5 rounded-full bg-mint-tint text-light-primary font-label text-label-sm" data-design-text-token="label-sm">تصفير جهاز</span>
+                    <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">أحمد سامي — تغيير اللابتوب</span>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">أحتاج تصفير الأجهزة المرتبطة لتسجيل الدخول من جهازي الجديد.</p>
+                </div>
+                <button type="button" class="resolve-ticket-btn px-gutter-md py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">
+                  <span data-design-text-token="label-sm">إغلاق وحل التذكرة</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- TAB 6: SETTINGS -->
+        <section id="tab-settings" class="tab-panel flex flex-col gap-gutter-xl" hidden>
+          <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg max-w-3xl">
+            <h2 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">إعدادات بوابة مسار العامة</h2>
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">اسم المنصة</span>
+                <input type="text" value="بوابة مسار — Masar Speak" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">رقم الخط الساخن للدعم</span>
+                <input type="text" value="19842" dir="ltr" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-code text-code-md text-light-on-surface">
+              </label>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant">
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">تفعيل التسجيل الجديد للطلاب</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">السماح بإنشاء حسابات جديدة من صفحة الدخول</span>
+              </div>
+              <input type="checkbox" checked class="w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-accent">
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <button type="button" id="save-settings-btn" 
